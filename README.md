@@ -187,6 +187,10 @@ The result is printed to stdout as JSON. Exit codes:
 ## Development
 
 ```bash
-uv run pytest        # includes Example 1, Table 1 and all 64 cases of Table 5
-uv run ruff check . && uv run ruff format --check .
+uv run pytest                       # includes Example 1, Table 1 and all 64 cases of Table 5
+uv run pre-commit install           # once: run the checks below on every commit
+uv run pre-commit run --all-files   # ruff check --fix, ruff format, JSON/YAML/AST/whitespace checks
 ```
+
+The hooks are configured in `.pre-commit-config.yaml` and the ruff rules in `pyproject.toml`.
+Keep the ruff `rev` of the pre-commit hook in step with the `ruff` version of the dev group.

@@ -23,6 +23,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
@@ -31,7 +32,9 @@ dev = [
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# E = pycodestyle errors, W = pycodestyle warnings, F = pyflakes, I = isort, UP = pyupgrade,
+# B = bugbear, SIM = simplify, RUF = ruff-specific
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
