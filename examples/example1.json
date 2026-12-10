@@ -1,0 +1,7 @@
+{
+  "criteria": ["load flexibility", "accessibility", "cost"],
+  "best": "cost",
+  "worst": "load flexibility",
+  "best_to_others": {"load flexibility": 8, "accessibility": 2},
+  "others_to_worst": {"accessibility": 5, "cost": 8}
+}

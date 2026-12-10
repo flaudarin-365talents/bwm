@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "criteria": ["load flexibility", "accessibility", "cost"],
+    "best": "cost",
+    "worst": "load flexibility",
+    "best_to_others": {"load flexibility": 8, "accessibility": 2},
+    "others_to_worst": {"accessibility": 5, "cost": 8}
+  },
+  "alternatives": ["truck", "rail", "ship"],
+  "evaluations": {
+    "load flexibility": {"type": "scores", "scores": {"truck": 0.5, "rail": 0.3, "ship": 0.2}},
+    "accessibility": {"type": "scores", "scores": {"truck": 0.6, "rail": 0.3, "ship": 0.1}},
+    "cost": {
+      "type": "comparisons",
+      "best": "ship",
+      "worst": "truck",
+      "best_to_others": {"rail": 2, "truck": 4},
+      "others_to_worst": {"rail": 2, "ship": 4}
+    }
+  }
+}
