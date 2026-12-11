@@ -48,7 +48,58 @@ $$
 
 ## Installation
 
-Requires Python 3.15. Install with [uv](https://docs.astral.sh/uv/):
+Requires Python 3.14 or later. The package is not on PyPI (the name `bwm` is already taken
+there); install it from this Git repository or from a local checkout.
+
+### As a dependency of another project
+
+Install a tagged release from GitHub (recommended). Pinning a tag keeps builds reproducible:
+
+```bash
+uv add "bwm @ git+https://github.com/flaudarin-365talents/decision-making@v0.1.0"
+```
+
+This adds the following to the project's `pyproject.toml`, and `uv.lock` records the exact
+commit. To upgrade, change the tag and run `uv lock`.
+
+```toml
+[project]
+dependencies = ["bwm"]
+
+[tool.uv.sources]
+bwm = { git = "https://github.com/flaudarin-365talents/decision-making", tag = "v0.1.0" }
+```
+
+With pip:
+
+```bash
+pip install "bwm @ git+https://github.com/flaudarin-365talents/decision-making@v0.1.0"
+```
+
+While working on `bwm` and another project at the same time, install a local checkout in
+editable mode, so changes to `bwm` take effect immediately. The path only exists on your
+machine, so do not commit this setup:
+
+```bash
+uv add --editable ../bwm
+```
+
+If several projects in the same directory use `bwm`, you can instead declare a
+[uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/) and depend on it with
+`bwm = { workspace = true }` under `[tool.uv.sources]`.
+
+Then import it as usual:
+
+```python
+from bwm import BWMInput, compute_weights, score_alternatives
+```
+
+The package ships a `py.typed` marker, so type checkers use its annotations. Installing it also
+provides the `bwm` command-line tool.
+
+### For development
+
+Clone the repository and install with [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync            # runtime + dev dependencies
